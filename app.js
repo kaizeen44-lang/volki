@@ -48,7 +48,7 @@ $('gaps').innerHTML=B.filter(x=>G[x]).map(x=>`<p><b>${x}</b>: ${Object.entries(G
 window.volkiBos=()=>view==='volki'&&!turns.length&&!busy&&!pics.length&&!document.querySelector('dialog[open]')&&!['ask','m1','m2','m3'].some(i=>$(i).value.trim());
 const show=v=>{view=v;for(const x of['volki','kodlar','hafiza'])$(x).hidden=x!==v;document.body.classList.toggle('sub',v!=='volki');document.body.classList.toggle('chat',v==='volki'&&turns.length>0);document.querySelectorAll('nav .pill').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));if(v!=='volki')run(false);scrollTo(0,0)};
 document.querySelector('nav').onclick=e=>{const x=e.target.closest('[data-v]');if(!x)return;if(!x.classList.contains('br')){show(x.dataset.v);return}if(busy)return;if(calm||!window.VolkiGiris){anaEkran();return}if(!$('giris'))window.VolkiGiris(true,anaEkran)};
-const anaEkran=()=>{run(false);film.box=null;$('dlg').close();$('rdlg').close();turns=[];$('log').replaceChildren();$('am').value=$('ak').value='';$('ask').placeholder='Arızayı buraya yaz…';document.activeElement?.blur?.();show('volki');grow()};
+const anaEkran=()=>{run(false);film.box=null;$('dlg').close();$('rdlg').close();turns=[];$('log').replaceChildren();$('am').value=$('ak').value='';$('ask').placeholder='Arızayı buraya yaz…';document.activeElement?.blur?.();show('volki');grow()};window.volkiAna=()=>{if(!busy)anaEkran()};
 
 /* ---------- soru kutusu ---------- */
 const mk=B.map(x=>`<option>${x}</option>`).join('');$('am').innerHTML='<option value="">Marka</option>'+mk;$('m0').innerHTML=mk;$('ak').innerHTML='<option value="">Tip</option>'+Object.entries(K).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
