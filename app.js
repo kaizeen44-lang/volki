@@ -45,6 +45,7 @@ $('res').onclick=e=>{const y=e.target.dataset.r;if(y!=null){if(busy)return;const
 $('dx').onclick=()=>$('dlg').close();$('dlg').addEventListener('close',()=>{run(false);film.box=null;$('df').replaceChildren()});
 $('q').oninput=draw;$('brands').onclick=e=>{const x=e.target.dataset.b;if(x){b=x;draw()}};$('kinds').onclick=e=>{const x=e.target.dataset.k;if(x){k=x;draw()}};
 $('gaps').innerHTML=B.filter(x=>G[x]).map(x=>`<p><b>${x}</b>: ${Object.entries(G[x]).map(([t,m])=>`${K[t]}: ${m}`).join(' ')}</p>`).join('');$('srcs').innerHTML=Object.values(S).filter(s=>s[0]).map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+window.volkiBos=()=>view==='volki'&&!turns.length&&!busy&&!pics.length&&!document.querySelector('dialog[open]')&&!['ask','m1','m2','m3'].some(i=>$(i).value.trim());
 const show=v=>{view=v;for(const x of['volki','kodlar','hafiza'])$(x).hidden=x!==v;document.body.classList.toggle('sub',v!=='volki');document.body.classList.toggle('chat',v==='volki'&&turns.length>0);document.querySelectorAll('nav .pill').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));if(v!=='volki')run(false);scrollTo(0,0)};
 document.querySelector('nav').onclick=e=>{const x=e.target.closest('[data-v]');if(x)show(x.dataset.v)};
 
