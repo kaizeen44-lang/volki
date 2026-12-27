@@ -1,5 +1,5 @@
 // Ana ekrana ekleme ve internetsiz hazırlık
-const SURUM='2026.12.27.1039',kayit='serviceWorker'in navigator?navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>null):Promise.resolve(null);
+const SURUM='2026.12.27.1049',kayit='serviceWorker'in navigator?navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>null):Promise.resolve(null);
 // Otomatik güncelleme: açılışta, uygulamaya dönünce, internet gelince ve yarım saatte bir bakar
 {const sw=navigator.serviceWorker;let eski=!!sw?.controller,yeni=false,son=Date.now();
 const bak=()=>{if(document.hidden||!navigator.onLine||Date.now()-son<6e4)return;son=Date.now();kayit.then(r=>r?.update()).catch(()=>{})};

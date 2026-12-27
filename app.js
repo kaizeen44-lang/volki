@@ -7,7 +7,7 @@ let b='LG',k='split',view='volki',turns=[],logs=[],db,ai,dl,tts,lim={},busy=fals
 
 /* ---------- Volki avatarı ---------- */
 const orb={e:0,tx:0,ty:0};let evde=true;new IntersectionObserver(e=>{evde=e[e.length-1].isIntersecting}).observe($('orb'));
-window.VolkiAyi($('orb'),orb,calm,()=>view==='volki'&&!turns.length&&evde&&!document.hidden);
+window.VolkiAyi($('orb'),orb,calm,()=>view==='volki'&&!turns.length&&evde&&!document.hidden&&!window.volkiKapali);
 {const l1=v=>Math.max(-1,Math.min(1,v)),look=e=>{orb.tx=l1((e.clientX/innerWidth-.5)*2.2);orb.ty=l1((.3-e.clientY/innerHeight)*1.8)};addEventListener('pointermove',look,{passive:true});addEventListener('pointerdown',look,{passive:true});$('ask').addEventListener('focus',()=>{orb.tx=0;orb.ty=-.9;orb.e=.5});$('ask').addEventListener('blur',()=>{orb.ty=0;orb.e=0})}
 
 /* ---------- 3B film ---------- */
@@ -47,14 +47,15 @@ $('q').oninput=draw;$('brands').onclick=e=>{const x=e.target.dataset.b;if(x){b=x
 $('gaps').innerHTML=B.filter(x=>G[x]).map(x=>`<p><b>${x}</b>: ${Object.entries(G[x]).map(([t,m])=>`${K[t]}: ${m}`).join(' ')}</p>`).join('');$('srcs').innerHTML=Object.values(S).filter(s=>s[0]).map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
 window.volkiBos=()=>view==='volki'&&!turns.length&&!busy&&!pics.length&&!document.querySelector('dialog[open]')&&!['ask','m1','m2','m3'].some(i=>$(i).value.trim());
 const show=v=>{view=v;for(const x of['volki','kodlar','hafiza'])$(x).hidden=x!==v;document.body.classList.toggle('sub',v!=='volki');document.body.classList.toggle('chat',v==='volki'&&turns.length>0);document.querySelectorAll('nav .pill').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));if(v!=='volki')run(false);scrollTo(0,0)};
-document.querySelector('nav').onclick=e=>{const x=e.target.closest('[data-v]');if(x)show(x.dataset.v)};
+document.querySelector('nav').onclick=e=>{const x=e.target.closest('[data-v]');if(!x)return;if(!x.classList.contains('br')){show(x.dataset.v);return}if(busy)return;if(calm||!window.VolkiGiris){anaEkran();return}if(!$('giris'))window.VolkiGiris(true,anaEkran)};
+const anaEkran=()=>{run(false);film.box=null;$('dlg').close();$('rdlg').close();turns=[];$('log').replaceChildren();$('am').value=$('ak').value='';$('ask').placeholder='Arızayı buraya yaz…';document.activeElement?.blur?.();show('volki');grow()};
 
 /* ---------- soru kutusu ---------- */
 const mk=B.map(x=>`<option>${x}</option>`).join('');$('am').innerHTML='<option value="">Marka</option>'+mk;$('m0').innerHTML=mk;$('ak').innerHTML='<option value="">Tip</option>'+Object.entries(K).map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
 const SG=['Soğutmuyor','Isıtmıyor','Su damlatıyor','Hiç çalışmıyor','Ses yapıyor','Buzlanıyor'];
 let past=[];try{past=JSON.parse(localStorage.getItem('volki-gecmis')||'[]').filter(x=>x?.r)}catch{}
 const drawPast=()=>{$('rec').innerHTML=past.length?'<p class="mut">Son sorduklarım</p>'+past.slice(0,3).map((x,i)=>`<button data-i="${i}"><b>${E([x.r.marka,x.r.kod].filter(Boolean).join(' ')||'Soru')}</b><span>${E(x.u||'Fotoğraf')}</span></button>`).join(''):''};
-const keep=u=>{if(!u.r?.cevap)return;const {rk,...q}=u.r;past=[{u:u.u,p:u.p,r:{...q,ofWait:false,bekle:false},t:u.t},...past.filter(x=>x.t!==u.t)].slice(0,12);try{localStorage.setItem('volki-gecmis',JSON.stringify(past))}catch{}drawPast()};
+const keep=u=>{if(!u.r?.cevap)return;const {rk,...q}=u.r;past=[{u:u.u,p:u.p,d:u.d,r:{...q,ofWait:false,bekle:false},t:u.t},...past.filter(x=>x.t!==u.t)].slice(0,12);try{localStorage.setItem('volki-gecmis',JSON.stringify(past))}catch{}drawPast()};
 $('rec').onclick=e=>{const x=past[e.target.closest('button')?.dataset.i];if(!x)return;turns=[x];$('log').replaceChildren();document.body.classList.remove('intro');render(turnEl(x),x.r,false);$('ask').placeholder='Volki’ye cevap yaz…';show('volki')};drawPast();
 $('sug').innerHTML=SG.map(x=>`<button>${x}</button>`).join('');$('sug').onclick=e=>{if(e.target.tagName==='BUTTON'){$('ask').value='Klima '+e.target.textContent.toLocaleLowerCase('tr');ask()}};
 {const L=['Arızayı buraya yaz…','Dış ünite 5 dakika çalışıp duruyor','Ekranda E5 yazıyor, soğutmuyor','İç üniteden su damlıyor'];let i=0,n=99;$('ask').placeholder=L[0];if(!calm)setInterval(()=>{if($('ask').value||turns.length||document.hidden)return;n++;if(n>L[i].length+26){i=(i+1)%L.length;n=1}$('ask').placeholder=L[i].slice(0,n)},65)}
@@ -77,7 +78,7 @@ const find=(m,t,c)=>{const r=c?D.filter(d=>d.b===m&&(!t||d.k.includes(t))&&norm(
 const fromRec=(d,o)=>({...o,cevap:`${d.c}: ${d.m}. ${d.x||''}`,guven:'',seen:[],guvenlik:'',of:null,al:[{b:'Genel kontrol sırası',a:T[d.t].map(([m,s])=>({m,s,g:ALT}))}],soru:'',src:[],ofm:isOff(d)?{m:d.m,url:S[d.s][1],ad:S[d.s][2]}:null,rk:d});
 const tail=()=>{const l=$('log').lastElementChild;if(l)scrollTo({top:l.offsetTop-84,behavior:calm?'auto':'smooth'})};
 const think=(el,t,x)=>{el.innerHTML=`<div class="think"><i></i><span>${E(t)}</span></div>${x?`<p>${E(x)}</p>`:''}`};
-function turnEl(u){const w=document.createElement('article');w.innerHTML=`<div class="me">${E(u.u||'Fotoğrafı incele')}${u.p?`<i>${u.p} fotoğraf eklendi</i>`:''}</div><div class="an"></div>`;$('log').append(w);return w.lastChild}
+function turnEl(u){const w=document.createElement('article');w.innerHTML=`<div class="me">${E(u.u||'Fotoğrafı incele')}${u.p?`<i>${u.p} fotoğraf eklendi</i>`:''}</div>${u.d?.length?`<div class="tah" role="status"><p>${u.d.map(([x,y])=>`“${E(x)}” yazdın, <b>${E(y)}</b> diye anladım.`).join('<br>')}</p><button class="pill">Yazdığım gibi sor</button></div>`:''}<div class="an"></div>`;const h=w.querySelector('.tah button');if(h)h.onclick=()=>{if(busy)return;$('ask').value=u.u;ask(null,true)};$('log').append(w);return w.lastChild}
 const note=r=>r.ofWait||r.of?'':r.yerel?`<p class="nof"><b>Alternatif çözüm.</b> ${r.ofm?'Kodun anlamı resmî, onarım adımları değil.':'Aşağıdaki adımlar resmî değil.'} Üreticinin onayı yoktur, genel teknik sıradır.</p>`:`<p class="nof"><b>${r.marka?'Resmî çözüm bulunamadı.':'Marka belli değil, resmî çözüm aranamadı.'}</b> Aşağıdaki adımlar alternatif çözümdür, üreticinin onayı yoktur.</p>`;
 const ofHtml=(r,row)=>{const an=r.ofm?`<p><b>Kodun resmî anlamı:</b> ${E(r.ofm.m)}<br><a href="${E(r.ofm.url)}">${E(r.ofm.ad)}</a></p>`:'';return '<h3>Resmî çözüm</h3>'+(r.of?r.of.a.map(row).join('')+`<p style="margin-top:8px"><a href="${E(r.of.url)}">${E(r.of.ad)}</a></p>`:r.ofWait?`${an}<div class="think" style="font-size:16px"><i></i><span>${E(r.marka||'Üretici')} kaynaklarında resmî çözümü arıyorum</span></div>`:r.yerel?`${an||'<p>Bu arıza için elimde üretici kaynağı yok.</p>'}<p style="margin-top:8px">Kesin çözüm için cihazın servis kılavuzuna bak.</p>`:!r.marka?'<p>Marka belli olmadığı için resmî kaynağa bakamadım. Markayı ve modeli yazarsan ararım.</p>':`${an}<p style="margin-top:8px">${an?'Üretici bu kodun anlamını veriyor ama onarım adımı bulamadım.':'Üreticinin kendi kaynağında bu arızayı bulamadım.'}${r.bak?` Aramada ${r.bak} sayfa inceledim.`:''} Kesin çözüm için cihazın servis kılavuzu veya yetkili servis gerekir.</p>`)};
 function render(el,r,live){
@@ -92,7 +93,7 @@ function render(el,r,live){
  el.upd=()=>{el.querySelector('.pan.of').innerHTML=ofHtml(r,row);el.querySelector('.note').innerHTML=note(r)};
  const box=el.querySelector('.film'),mark=i=>el.querySelectorAll('.st').forEach(s=>s.classList.toggle('on',+s.dataset.n===i));
  if(box){live?mount(box,fl,mark):poster(box,fl,mark)}
- el.onclick=e=>{const s=e.target.closest('.st');if(s){const i=+s.dataset.n;film.box===box&&film.st?go(i):mount(box,fl,mark,i);box.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}else if(e.target.closest('[data-rep]'))report(r);else if(e.target.closest('[data-bad]')){if(busy)return;$('ask').value='Bu adımları denedim, işe yaramadı. Sıradaki olasılığı göster.';ask(r.marka&&r.kod?{marka:r.marka,tip:r.tip,kod:r.kod}:null)}else if(e.target.closest('[data-new]')){if(busy)return;run(false);film.box=null;turns=[];$('log').replaceChildren();$('ask').value='';$('ask').placeholder='Arızayı buraya yaz…';show('volki');grow()}else if(e.target.closest('[data-ok]')){if(r.marka)$('m0').value=r.marka;$('m1').value=r.model||'';$('m2').value=r.kod||r.soruMetni||'';show('hafiza');$('m3').focus()}}}
+ el.onclick=e=>{const s=e.target.closest('.st');if(s){const i=+s.dataset.n;film.box===box&&film.st?go(i):mount(box,fl,mark,i);box.scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})}else if(e.target.closest('[data-rep]'))report(r);else if(e.target.closest('[data-bad]')){if(busy)return;$('ask').value='Bu adımları denedim, işe yaramadı. Sıradaki olasılığı göster.';ask(r.marka&&r.kod?{marka:r.marka,tip:r.tip,kod:r.kod}:null)}else if(e.target.closest('[data-new]')){if(busy)return;$('ask').value='';anaEkran()}else if(e.target.closest('[data-ok]')){if(r.marka)$('m0').value=r.marka;$('m1').value=r.model||'';$('m2').value=r.kod||r.soruMetni||'';show('hafiza');$('m3').focus()}}}
 const words=(s,l)=>l?String(s).split(/\s+/).map((w,i)=>`<span style="display:inline-block;animation-delay:${Math.min(i*.045,2.6).toFixed(2)}s">${E(w)}</span>`).join(' '):E(s);
 // İnternetsiz cevap: kod kayıtları, belirti tablosu ve arıza hafızası
 const REDD=/işe yaramadı|olmadı|düzelmedi|devam ediyor/;
@@ -126,8 +127,9 @@ ${JSON.stringify({marka:m,tip:K[t]||'',model,kod,belirti:kod?'':a.slice(0,200),k
  if(!ok(f.url)||!(res.sources||[]).some(x=>x.url===f.url))return{src};
  if(key&&db&&!model)db.doc('resmi/'+key).set({url:f.url,ad:host(f.url),adimlar:st.map(({m,s})=>({m,s})),t:Date.now()}).catch(()=>{});
  return{a:st,url:f.url,ad:host(f.url),src}}
-async function ask(ov){ov=ov?.kod?ov:null;const a=$('ask').value.trim();if(busy)return;if(!a&&!pics.length){$('ask').focus();return}
- const sel=[$('am').value,$('ak').value],ph=pics.map(p=>p.blob),u={u:a,p:ph.length,t:Date.now()},P=turns.map(x=>x.r).filter(r=>r&&r.cevap).pop(),prev=P&&{marka:P.marka,tip:P.tip,model:P.model,kod:P.kod,cevap:P.cevap,soru:P.soru,onerilen_adimlar:[...(P.of?.a||[]),...P.al.flatMap(x=>x.a)].map(x=>x.m)};
+async function ask(ov,ham){ov=ov?.kod?ov:null;let a=$('ask').value.trim();if(busy)return;if(!a&&!pics.length){$('ask').focus();return}
+ const sel=[$('am').value,$('ak').value],ph=pics.map(p=>p.blob),u={u:a,p:ph.length,t:Date.now(),d:[]},P=turns.map(x=>x.r).filter(r=>r&&r.cevap).pop(),prev=P&&{marka:P.marka,tip:P.tip,model:P.model,kod:P.kod,cevap:P.cevap,soru:P.soru,onerilen_adimlar:[...(P.of?.a||[]),...P.al.flatMap(x=>x.a)].map(x=>x.m)};
+ const yazi=a;if(!ov&&!ham&&a&&window.Duzelt)try{const z=window.Duzelt(a);a=z.m;u.d=z.d;const o=local(a,prev);if(!o.kod&&o.marka){const w=a.split(/[\s,.;:!?()]+/).find(x=>/^[a-z]{1,3}\d{1,3}$/i.test(x)),n=x=>norm(x).replace(/^([A-Z]+)0+(?=\d)/,'$1'),L=w?[...new Set(D.filter(d=>d.b===o.marka&&(!o.tip||d.k.includes(o.tip))&&n(d.c)===n(w)).map(d=>d.c))]:[];if(L.length===1){a=a.replace(w,L[0]);u.d.push([w,L[0]])}}}catch{a=yazi;u.d=[]}
  busy=true;$('send').disabled=true;document.body.classList.add('busy');turns.push(u);document.body.classList.add('chat');document.body.classList.remove('intro');$('ask').value='';pics=[];thumbs();grow();$('ask').placeholder='Volki’ye cevap yaz…';$('ask').blur();const el=turnEl(u);let o=ov||local(a,prev),hit=find(o.marka,o.tip,o.kod);$('am').value=$('ak').value='';
  think(el,ph.length?'Fotoğrafa bakıyorum':'Arızayı inceliyorum',hit&&`${hit.b} ${hit.c}: ${hit.m}`);tail();load().catch(()=>{});
  try{let r;
@@ -162,7 +164,7 @@ ${JSON.stringify(data)}`,{cache:false});
  pOf.catch(()=>null).then(f=>{r.ofWait=false;r.bak=f?.src?.length||0;r.src=f?.src||[];if(el.querySelector('.fast')){if(f?.a?.length)r.of={a:f.a,url:f.url,ad:f.ad}}else if(f?.a?.length){const mine=film.box&&el.contains(film.box);r.of={a:f.a,url:f.url,ad:f.ad};if(mine){run(false);film.box=null}render(el,r,mine)}else el.upd?.();keep(u)});
  }}}
  if(u.r?.bekle&&film.box&&el.contains(film.box)){const yeni=r;u.r=yeni;const f=el.querySelector('.fast');if(f){f.innerHTML='<button class="solid">Volki’nin ayrıntılı cevabını göster</button>';f.firstChild.onclick=()=>{run(false);film.box=null;render(el,yeni,true);tail()}}}else{u.r=r;render(el,r,true)}}
- catch(x){const c=x?.code;if(hit&&c!=='refused'){film.box&&el.contains(film.box)&&(run(false),film.box=null);u.r=fromRec(hit,{...o,p:0});u.r.cevap+=' Yapay zekaya şu an ulaşamadım, bu cevap kayıtlarımdan.';render(el,u.r,true)}else{u.r={err:c==='rate_limited'?'Kullanım sınırına ulaştık. Biraz sonra tekrar sor.':c==='not_granted'?'Cevap verebilmem için Claude iznini vermen gerekiyor. Sayfayı yenileyip tekrar sor.':c==='image_rejected'||c==='images_unavailable'?'Fotoğrafı açamadım. Başka bir fotoğraf ekle veya arızayı yaz.':'Cevabı tamamlayamadım. Aynı soruyu tekrar gönder.'};render(el,u.r,true);$('ask').value=a;grow()}}
+ catch(x){const c=x?.code;if(hit&&c!=='refused'){film.box&&el.contains(film.box)&&(run(false),film.box=null);u.r=fromRec(hit,{...o,p:0});u.r.cevap+=' Yapay zekaya şu an ulaşamadım, bu cevap kayıtlarımdan.';render(el,u.r,true)}else{u.r={err:c==='rate_limited'?'Kullanım sınırına ulaştık. Biraz sonra tekrar sor.':c==='not_granted'?'Cevap verebilmem için Claude iznini vermen gerekiyor. Sayfayı yenileyip tekrar sor.':c==='image_rejected'||c==='images_unavailable'?'Fotoğrafı açamadım. Başka bir fotoğraf ekle veya arızayı yaz.':'Cevabı tamamlayamadım. Aynı soruyu tekrar gönder.'};render(el,u.r,true);$('ask').value=yazi;grow()}}
  busy=false;$('send').disabled=false;document.body.classList.remove('busy');keep(u);tail()}
 $('send').onclick=()=>ask();
 
@@ -193,7 +195,7 @@ $('fs').onclick=async()=>{const v=$('fa').value.trim();try{yer.yaz('firma',v);se
 const ids=['q','ask','am','ak','m0','m1','m2','m3'],hot=window.claude?.hot;hot?.snapshot?.(()=>({b,k,view,v:ids.map(i=>$(i).value),turns:turns.filter(x=>x.r).map(x=>({...x,r:{...x.r,ofWait:false,bekle:false,rk:0}}))}));
 const start=d=>{if(Array.isArray(d?.v)&&d.v.length===8){b=d.b;k=d.k;ids.forEach((i,n)=>$(i).value=d.v[n]||'');turns=d.turns||[];$('log').replaceChildren();turns.forEach(u=>render(turnEl(u),u.r,false));document.body.classList.remove('intro')}draw();show(d?.view||view)};
 draw();drawLogs();show('volki');if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
-setTimeout(()=>document.body.classList.remove('intro'),calm||turns.length?0:1250);
+{const ac=()=>document.body.classList.remove('intro');let yeni=null;try{yeni=sessionStorage.getItem('volki-yeni')}catch{}if(calm||turns.length||yeni||!window.VolkiGiris){$('giris')?.remove();ac()}else window.VolkiGiris(false,ac)}
 $('pk').hidden=true;const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
 use('sample').then(async x=>{if(!x)return;ai=x;lim=await x.limits().catch(()=>({}));$('pk').hidden=!lim.images});
 use('tts').then(x=>{tts=x});use('downloads').then(x=>{dl=x;drawLogs()});
