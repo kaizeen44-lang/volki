@@ -24,7 +24,7 @@ nav .br{margin-right:auto;display:flex;align-items:center;gap:9px;padding:0;font
 nav .pill{background:#ffffff2b}nav .pill[aria-pressed=true]{background:#fff;color:var(--ink)}
 body.chat nav,body.sub nav{background:#0c46ac}
 body.busy nav .br img{animation:gl 1s infinite alternate}@keyframes gl{to{box-shadow:0 0 0 2px #fff,0 0 18px 6px #5cc6ff}}
-#stage{position:absolute;inset:0 0 auto;height:max(330px,56svh);overflow:hidden;background:linear-gradient(#0d3f9f,#2a83e4 45%,#cfe7fb 74%,#f3f9ff);z-index:-1;transition:transform 1.2s cubic-bezier(.2,.9,.2,1);transform-origin:50% 100%}
+#stage{position:absolute;inset:0 0 auto;height:max(330px,56svh);overflow:hidden;background:url(ayi.webp) 50% 100%/contain no-repeat,url(gok.webp) 50% 50%/cover no-repeat,linear-gradient(#0d3f9f,#2a83e4 45%,#cfe7fb 74%,#f3f9ff);z-index:-1;transition:transform 1.2s cubic-bezier(.2,.9,.2,1);transform-origin:50% 100%}
 #orb{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}#orb.hazir{opacity:1}
 #stage::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(#fff0,#ffffffe0 62%,#fff)}
 .chat #stage,.sub #stage{display:none}.intro #stage{transform:scale(1.22) translateY(9%)}
