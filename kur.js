@@ -1,0 +1,9 @@
+// Ana ekrana ekleme ve internetsiz hazırlık
+{let ist=null;const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),ap=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ic=/WhatsApp|Instagram|FBAN|FBAV|; wv\)/.test(navigator.userAgent);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ist=e;const b=document.getElementById('kb');if(b)b.hidden=false});navigator.storage?.persist?.();
+addEventListener('DOMContentLoaded',()=>{if(ap)return;const d=document.createElement('div');d.id='kur';d.className='fade';d.style.cssText='width:100%;max-width:720px;margin-top:18px;background:#eaf3fd;border-radius:16px;padding:14px 16px;text-align:left';
+d.innerHTML=`<b>Telefonuna ekle, internetsiz kullan</b><p id="kd" style="margin:4px 0 0">${ic?'Önce sağ üstteki menüden bu sayfayı Safari veya Chrome ile aç.':ios?'Safari’de Paylaş düğmesine, sonra Ana Ekrana Ekle’ye dokun.':'Düğmeye dokun. Düğme çıkmazsa tarayıcı menüsünden Ana ekrana ekle’yi seç.'}</p><button class="solid" id="kb" style="margin-top:10px" ${ist?'':'hidden'}>Ana ekrana ekle</button><p class="mut" id="ks" role="status" style="margin-top:6px">İnternetsiz kullanım hazırlanıyor</p>`;
+document.getElementById('home').append(d);document.head.insertAdjacentHTML('beforeend','<style>.chat #kur{display:none}</style>');
+document.getElementById('kb').onclick=async()=>{await ist?.prompt();document.getElementById('kb').hidden=true};addEventListener('appinstalled',()=>d.remove());
+const s=t=>{document.getElementById('ks').textContent=t};if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>s('İnternetsiz kullanıma hazır.')).catch(()=>s('Bu tarayıcıda internetsiz kullanım açılamadı.'));else s('Bu tarayıcıda internetsiz kullanım yok. Safari veya Chrome ile aç.')});
+if(ap&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}

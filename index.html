@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Volki</title>
+<meta name="claude:search" content="Volki, klima teknisyenleri için yapay zekalı arıza asistanı. Arıza yazılır veya fotoğraf eklenir; Volki yazılı cevap verir ve çözüm adımlarını 3B klima modeli üzerinde film gibi oynatır. Hata kodu arama, arıza hafızası, servis raporu ve istatistik vardır. Mavi alevli beyaz kutup ayısı avatarı, buz mavisi ve beyaz görünüm.">
+<link rel="preload" as="image" href="ayi.webp"><link rel="manifest" href="uygulama.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Volki"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="robots" content="noindex"><link rel="icon" href="ikon-192.png"><link rel="apple-touch-icon" href="ikon-180.png"><meta name="theme-color" content="#0c3f9f">
+<style>
+@font-face{font-family:"Exo 2";src:url(data:font/woff2;base64,d09GMgABAAAAAARAABAAAAAACBgAAAPmAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbgVQccgZgP1NUQVRAAEwRCAqEEIMXATYCJAMkCxQABCAFg0gHIAwHG3kGQB6DbbvxtI2nS496+eAxtoIRQf3Yb+99McQzXro1KvE3RKNNFwuVRsWbhUxJhOKVg//4+3buzPxtoaWAV/wCj1rNEs3jKOY6qstqEMAd0Qu4g9kD6B/Iicvpj4nzfNYWT8PI6qnJa4EsXIMkCzgbY1p/HlAXQRcYLr/1V7t1UOTFzmEOybclAnoASteXUNA/RNtJCXqxpokFgSv9e0wQuNGjNkLgrpyxQCAa5H8BsaPusYA9BIRQKUlJDJpMQkOXhY0cAHkHAED+AfIRyE9AvgP5AABCTuwbRlI0F949ngkoT1bShYusxESA9LhW3H8K1OYE1QgiFjpYV2qpXEAvl7PIjsaqjG13sdLECb48gl1MlCBH2KBckrz/f5ZmnUB6SCAjEoBlUP5y+ePAcBy48jxzgeopkQsIEF/lC2AcRaRkMIKEaeShVscQgK09uYmgQcKIADHoCBCEqIKAAhUYQRGMoK1AW8mYOz0TnAkFGe+WNzk/F+Q8BAAEZeoHWsAQ0IEj4A3oOQZDMMpU2VQbDhfaycnOzX1066vb5Og44UCgxIk/fxg4XS0NEmp5jkLuxPX+aJksFRm50onV3cibt81//m1/lqNUfgvX13Eu3r0bydp9OIDtyDGK5q12cmLPOnXKccIdrlQ78fZtlpaDtDfnXcxmT9i3DS1bvt5p4sGdkStXbJCaBxfdZENQ5MKNTseenEaEpq0JcPV9DDwcfS06yScw+3zv+ptg97n4Yfc+dcH9kIVJqvacugKdqjwHHPgT9lZ/gIm3mNDWgv8h0XzL9fP2yA/eveDVysLmhv4Zw91xpriinLvN7V6faZ3wxEHD60W9Rq+csJAEh37P/L3dm9sa7MraiqD8X8ZkJ1hd5M7iMkvfVKnUmpnE0IDkWfuli4aEs80TlDmfEaoRjVPl3IKrF/z3Bba3pOUGTcxrjznjC+QsFNSVQ7IH6EOM2SUElDJ1Qsq8qVK3or+9Uy8A78ucPQE+omd8/vf69zlWPwSknAGBV9DVlYNjWl6YDItapZDIMhHyIxLXiFpfV5rBMfjgXYTg4qeLgJYzWwlNkF8haHvOS6oOgGswZKm9ZdP6yG5nnxwWT+TM1h8pN4WvGQH0RJKfBksPRnjgGXlUwrr010NPS4eBZEiTLhPCoqOGVOsHQzIgbXpgBmpKDKScFUMH69ELiaPDYHTpVSBVKi29TlcrhRRKmBn/SBimZaKmgVkweqV6A5PbU6SJ9z6sHkPORE8pd6Wf+UItWqPVCrWtMiTXxF8rCXOoo/bo/fsRq81YinOpn5NS34jRQ64CZqJCIX+Qi2RA7nP8P3mkJwM=);font-style:italic;font-weight:800;font-display:swap}
+.yerel .ag{display:none}
+/* Volki: kutup göğü mavisi, buz beyazı; bakır yalnızca resmî olmayan bilgi için */
+:root{color-scheme:light;--ink:#0a2a63;--mut:#4d6385;--line:#cfe0f3;--az:#0b5fe0;--cy:#5cc6ff;--co:#b5672f;--tint:#eaf3fd}
+*{box-sizing:border-box;min-width:0}html{scroll-padding:90px 0 110px}
+body{margin:0;min-height:100svh;background:#fff;color:var(--ink);font:400 16px/1.55 system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}p{margin:0}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--co);outline-offset:3px}[hidden]{display:none!important}
+.mut{color:var(--mut);font-size:14px}a{color:#155391}svg{display:block}.scroll{overflow-x:auto;scrollbar-width:none}
+.pill{border-radius:10px;padding:8px 16px;background:var(--tint);font-weight:600;transition:transform .2s,background .2s}.pill:active{transform:scale(.96)}.pill[aria-pressed=true]{background:var(--ink);color:#fff}
+.solid{background:var(--ink);color:#fff;border-radius:10px;padding:10px 22px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body class="intro">
+<style>
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));color:#fff}
+nav .br{margin-right:auto;display:flex;align-items:center;gap:9px;padding:0;font:italic 800 25px "Exo 2",system-ui}nav .br img{width:42px;height:42px;border-radius:12px;box-shadow:0 0 0 2px #ffffff80}
+nav .pill{background:#ffffff2b}nav .pill[aria-pressed=true]{background:#fff;color:var(--ink)}
+body.chat nav,body.sub nav{background:#0c46ac}
+body.busy nav .br img{animation:gl 1s infinite alternate}@keyframes gl{to{box-shadow:0 0 0 2px #fff,0 0 18px 6px #5cc6ff}}
+#stage{position:absolute;inset:0 0 auto;height:max(330px,56svh);overflow:hidden;background:linear-gradient(#0d3f9f,#2a83e4 45%,#cfe7fb 74%,#f3f9ff);z-index:-1;transition:transform 1.2s cubic-bezier(.2,.9,.2,1);transform-origin:50% 100%}
+#orb{display:block;width:100%;height:100%;opacity:0;transition:opacity .5s}#orb.hazir{opacity:1}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:36%;background:linear-gradient(#fff0,#ffffffe0 62%,#fff)}
+.chat #stage,.sub #stage{display:none}.intro #stage{transform:scale(1.22) translateY(9%)}
+#home{display:grid;justify-items:center;align-content:start;padding:calc(max(330px,56svh) - 122px) 16px 30px;text-align:center}
+#home h1{font-size:clamp(30px,7.6vw,52px);font-weight:800;margin:0 0 14px}#home h1 small{display:block;font-size:16px;font-weight:600;letter-spacing:0;color:var(--ink);margin-bottom:4px}
+.fade{transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.2,1)}.intro .fade{opacity:0;transform:translateY(34px)}
+#wm{position:fixed;left:0;right:0;bottom:16svh;text-align:center;font:italic 800 66px "Exo 2",system-ui;pointer-events:none;opacity:0;transition:opacity .35s;z-index:4;color:var(--ink)}.intro #wm{opacity:1}#wm span{display:inline-block;animation:up .6s cubic-bezier(.2,.9,.2,1) backwards}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+/* soru kutusu: ışık yalnızca yazarken döner (telefonu yormaz) */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ask{position:relative;width:100%;max-width:720px;border-radius:20px;padding:2.5px;background:conic-gradient(from var(--a),#0b5fe0,#5cc6ff 14%,#0a2a63 34%,#0b5fe0 60%,#5cc6ff 74%,#0b5fe0);box-shadow:0 20px 44px -18px #0b5fe08c;text-align:left}
+.ask:focus-within,.busy .ask{animation:tr 3s linear infinite}@keyframes tr{to{--a:360deg}}
+.ask>div{background:#fff;border-radius:17.5px;padding:12px 10px 10px}
+.ask textarea{display:block;width:100%;border:0;outline:0;resize:none;background:none;padding:4px 8px 8px;font-size:18px;line-height:1.4;min-height:60px;max-height:170px}
+.ask textarea::placeholder{color:#5d7291;opacity:1}
+.tools{display:flex;align-items:center;gap:6px}.tools select{appearance:none;border:0;border-radius:10px;height:44px;padding:0 30px 0 12px;font-weight:600;flex:0 1 auto;max-width:128px;text-overflow:ellipsis;background:var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%230b5fe0' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 12px center/12px}
+.ic{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:10px;background:var(--tint);position:relative;cursor:pointer}.ic input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:0}.ic:focus-within{outline:3px solid var(--co)}
+#send{margin-left:auto;flex:none;width:54px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--az);transition:transform .2s}#send:active{transform:scale(.92)}#send:disabled{opacity:.45}
+#th{display:flex;gap:8px;padding:0 6px}#th button{position:relative;padding:0;margin-bottom:10px}#th img{width:72px;height:72px;object-fit:cover;border-radius:12px;display:block}#th span{position:absolute;right:-5px;top:-5px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;line-height:23px}
+.sug{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}.sug button{background:#fff;border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+#rec{margin-top:18px;width:100%;max-width:720px;text-align:left}#rec button{display:flex;gap:10px;width:100%;text-align:left;padding:10px 2px;border-top:1px solid var(--line);font-size:15px;align-items:center}#rec b{flex:none}#rec span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chat #rec,.chat #home h1,.chat .sug{display:none}
+@media(min-width:900px){#stage,#home{--h:60svh}}
+</style>
+<nav><button class="br" data-v="volki" aria-label="Volki ana ekran"><img src="yuz.webp" alt="" width="42" height="42"><span>Volki</span></button><button class="pill" data-v="volki">Sor</button><button class="pill" data-v="kodlar">Kodlar</button><button class="pill" data-v="hafiza">Hafıza</button></nav>
+<div id="wm" aria-hidden="true"><span>V</span><span style="animation-delay:.07s">o</span><span style="animation-delay:.14s">l</span><span style="animation-delay:.21s">k</span><span style="animation-delay:.28s">i</span></div>
+<main id="volki">
+<div id="stage"><canvas id="orb" role="img" aria-label="Volki, mavi alevli beyaz kutup ayısı"></canvas></div><section id="home"><h1 class="fade"><small>Merhaba, ben Volki</small>Klimadaki arıza ne?</h1>
+<div id="slot" class="fade" style="width:100%;display:grid;justify-items:center"><div class="ask" id="box"><div><div id="th"></div><textarea id="ask" rows="2" aria-label="Arızayı Volki'ye yaz"></textarea>
+<div class="tools"><label class="ic" id="pk" title="Fotoğraf ekle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0b5fe0" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3.5L9 5.5h6L16.500 8H20a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.500"/></svg><input type="file" id="ph" accept="image/*" multiple aria-label="Fotoğraf ekle"></label><select id="am" aria-label="Marka"></select><select id="ak" aria-label="Cihaz tipi"></select>
+<button id="send" aria-label="Volki'ye sor"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div></div></div>
+<div class="sug fade" id="sug"></div><div id="rec" class="fade"></div></section>
+<style>
+.chat #home{padding:0}.chat .ask>div{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center}.chat .tools{display:contents}.chat .tools select{display:none}.chat #th{grid-column:1/-1;grid-row:1}.chat #pk{grid-area:2/1}.chat .ask textarea{grid-area:2/2}.chat #send{grid-area:2/3;width:44px;height:44px}
+.chat .ask textarea{min-height:34px;font-size:17px;padding:4px 6px}.chat .ask>div{padding:7px}
+#log{max-width:1000px;margin:auto;padding:18px 16px 150px;display:none}.chat #log{display:block}
+.fast{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:15px;margin-top:10px}.fast i{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--az);animation:sp .8s linear infinite}
+.me{margin:22px 0 22px auto;width:fit-content;max-width:86%;background:var(--ink);color:#fff;border-radius:16px 16px 4px 16px;padding:12px 18px;font-size:17px;overflow-wrap:anywhere;animation:up .5s cubic-bezier(.2,.9,.2,1)}.me i{display:block;font-style:normal;font-size:14px}
+.say{font-size:clamp(20px,5.2vw,27px);line-height:1.38;font-weight:600;letter-spacing:-.01em;text-wrap:pretty}.say span{animation:wd .5s backwards}@keyframes wd{from{opacity:0;filter:blur(8px);transform:translateY(8px)}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.tags span{background:#fff;box-shadow:inset 0 0 0 1px var(--line);border-radius:7px;padding:4px 12px;font-size:14px;font-weight:600}
+.think{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:600;padding:8px 0}.think i{width:46px;height:46px;border-radius:50%;background:conic-gradient(#fff,var(--cy),var(--az));animation:sp 1s linear infinite;-webkit-mask:radial-gradient(closest-side,#0000 62%,#000 66%);mask:radial-gradient(closest-side,#0000 62%,#000 66%)}@keyframes sp{to{transform:rotate(1turn)}}
+/* film */
+.film{position:relative;margin:20px 0;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#0a3f9e,#7cc0f4);color:#fff;box-shadow:0 26px 50px -26px #0a2a63b0;animation:up .8s cubic-bezier(.2,.9,.2,1)}.film canvas{position:absolute;inset:0;width:100%;height:100%}
+.film::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#071d33b0,#071d3300);pointer-events:none}.film .bar,.film .grp{z-index:1}
+.film .pin{position:absolute;left:0;top:0;white-space:nowrap;background:#fff;color:var(--ink);font-weight:700;font-size:14px;border-radius:7px;padding:5px 13px;box-shadow:0 6px 18px #0a2a6340;pointer-events:none}.film .pin::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:16px;background:#fff}
+.bar{position:absolute;inset:0 0 auto;display:flex;gap:4px;padding:10px 14px 0}.bar button{flex:1;min-height:32px;padding:0}.bar b{display:block;height:4px;border-radius:9px;background:#ffffff59;overflow:hidden}.bar u{display:block;height:100%;width:100%;background:#fff;transform-origin:0;transform:scaleX(0)}
+.film .grp{position:absolute;left:16px;top:38px;font-size:14px;font-weight:700}
+.cap{position:absolute;inset:auto 0 0;padding:64px 16px 14px;background:linear-gradient(#071d3300,#071d33e0)}.cap p{font-size:clamp(17px,4.500vw,24px);line-height:1.3;font-weight:700;min-height:2.600em;display:flex;align-items:end;text-wrap:balance;animation:up .5s}
+.ctl{display:flex;gap:8px;align-items:center;margin-top:10px}.ctl button{width:44px;height:44px;border-radius:10px;background:#ffffff2e;display:grid;place-items:center;color:#fff}.ctl .pp{background:#fff;color:var(--az)}.ctl .vo{width:auto;border-radius:10px;padding:0 16px;margin-left:auto;font-weight:600;font-size:15px}.ctl .vo[aria-pressed=true]{background:#fff;color:var(--ink)}
+.post{position:absolute;inset:0;width:100%;font-weight:700;font-size:19px}
+@media(max-width:640px){.film{aspect-ratio:4/5;margin-inline:-6px}}
+.two{display:grid;gap:14px}@media(min-width:800px){.two{grid-template-columns:1fr 1fr;align-items:start}}
+.pan{border-radius:18px;padding:20px}.pan.of{background:#e4eef7}.pan.al{background:#f8f0e9}.pan h3{font-size:22px;margin-bottom:10px}.pan h4{margin:14px 0 4px;font-size:16px}
+.st{display:flex;gap:12px;width:100%;text-align:left;padding:9px 8px;border-radius:14px;align-items:start;transition:background .3s}.st b{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:14px}.st.on{background:#fff}.st.on b{background:var(--az);color:#fff}
+.bd{display:inline-block;border-radius:6px;padding:3px 11px;font-size:13px;font-weight:700;margin:2px 0 6px}.bd.ok{background:#cfe0ef;color:#0f4377}.bd.no{background:#f0ddcd;color:#7a3f16}.nof{background:#f6e8dc;color:#57300f;border-radius:14px;padding:13px 18px;margin-top:16px}
+.wa{background:#fdf3d6;border-radius:14px;padding:13px 18px;margin:14px 0}.nx{margin:22px 0}.nx p{font-size:19px;font-weight:700;margin-bottom:10px}
+.chat #slot{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:26px 12px max(12px,env(safe-area-inset-bottom));background:linear-gradient(#fff0,#fff 45%)}
+</style>
+<section id="log" aria-live="polite"></section></main>
+<style>
+.page{max-width:820px;margin:auto;padding:16px 16px 70px}.page h1{font-size:clamp(32px,8vw,48px);font-weight:700;margin:10px 0 18px}.page h2{font-size:24px;margin:34px 0 10px}
+.fld{width:100%;border:0;border-radius:12px;background:var(--tint);padding:13px 16px;min-height:50px}.page label.t{display:block;font-weight:700;margin:14px 0 5px}
+#q{font-size:40px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;padding:14px 22px;border-radius:16px;background:#fff;box-shadow:0 14px 36px -18px #0a2a6366,0 0 0 1.5px #a9bfd4}
+.chips{display:flex;gap:6px;margin-top:12px}.chips button{flex:none}
+.hit{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:2px 16px;align-items:baseline}.hit .c{font-weight:700;font-size:23px;color:var(--az);min-width:74px}.hit h3{font-size:18px;letter-spacing:0}.hit>div{grid-column:2}.hit .pill{font-size:15px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.find{display:flex;gap:8px;margin-bottom:6px}.find .pill{flex:none}.br2{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 2em;gap:10px;align-items:center;margin:9px 0}.br2 i{display:block;height:16px;border-radius:4px;background:var(--az)}.br2 b{text-align:right}.hit .del{font-size:14px;color:#8a2c0c;padding:0 10px 0 0}
+.rp label{display:flex;gap:12px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}.rp input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ink)}.rp pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border-radius:12px;padding:14px;font:15px/1.5 sans-serif}.rp a.solid{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+dialog{border:0;padding:16px;border-radius:20px;width:min(980px,calc(100vw - 16px));max-width:none;max-height:calc(100dvh - 16px);color:var(--ink)}dialog::backdrop{background:#0a2a63a6}dialog .hd{display:flex;align-items:center;gap:10px}dialog .hd .pill{flex:none}dialog .hd h2{margin-right:auto;font-size:21px}dialog .film{margin:12px 0;max-height:72dvh}
+</style>
+<main id="kodlar" class="page" hidden><h1>Hata kodları</h1><input id="q" class="fld" aria-label="Hata kodu veya lamba sayısı" placeholder="CH05" autocomplete="off" maxlength="8"><div class="chips scroll" id="brands" role="group" aria-label="Marka"></div><div class="chips scroll" id="kinds" role="group" aria-label="Cihaz tipi"></div>
+<h2 id="rt" aria-live="polite"></h2><div id="res"></div><p class="wa">Kapağı açmadan ana sigortayı kes. Kondansatör enerji kesildikten sonra da yüklü kalır; kılavuzdaki süreyi bekle ve ölç. R32 yanıcıdır, gaz işini yetkili teknisyen yapmalı.</p>
+<h2>Eksik listeler</h2><div id="gaps"></div><h2>Kaynaklar</h2><ul id="srcs"></ul><p class="mut">Kodlar aynı markada bile modele göre değişebilir. 15 yaşından eski cihazda kullanma. Derleme: 27 Aralık 2026.</p></main>
+<main id="hafiza" class="page" hidden><h1>Arıza hafızası</h1><p id="off">Kayıtlara bağlanılıyor.</p><section id="mem" hidden><p>Çözdüğün arızayı yaz. Volki sonraki benzer arızada bunu kullanır. Müşteri adı, telefonu veya adresi yazma.</p>
+<form id="fm"><label class="t" for="m0">Marka</label><select id="m0" class="fld"></select><label class="t" for="m1">Model</label><input id="m1" class="fld" maxlength="80"><label class="t" for="m2">Kod veya belirti</label><input id="m2" class="fld" maxlength="120" required><label class="t" for="m3">Asıl sebep ve çözüm</label><textarea id="m3" class="fld" rows="3" maxlength="600" required></textarea><p style="margin-top:14px"><button class="solid" id="sv">Hafızaya kaydet</button></p><p id="ms" class="mut" role="status"></p></form>
+<section id="stat"></section><h2>Kayıtlar</h2><div class="find"><input id="lq" class="fld" aria-label="Kayıtlarda ara" placeholder="Marka, kod veya çözüm ara"><button class="pill" id="csv" hidden>Excel için indir</button></div><div id="logs"></div><h2>Firma adı</h2><p>Servis raporunun başında görünür.</p><div class="find" style="margin-top:8px"><input id="fa" class="fld" maxlength="60" aria-label="Firma adı"><button class="pill" id="fs">Kaydet</button></div><p class="mut" id="lm" role="status"></p></section></main>
+<dialog id="dlg" aria-labelledby="dt"><div class="hd"><h2 id="dt"></h2><button class="pill" id="dx">Kapat</button></div><div id="df"></div><p class="mut">Genel teknik sıra ve temsili model. Üreticinin kendi adımları değildir.</p></dialog>
+<dialog id="rdlg" aria-labelledby="rt2"><div class="hd"><h2 id="rt2">Servis raporu</h2><button class="pill" id="rx">Kapat</button></div><div class="rp"><p class="mut" style="margin:8px 0">Yaptığın adımları işaretle, rapor kendini günceller.</p><div id="rs"></div><label class="t" for="rn" style="border:0;font-weight:700">Sonuç ve not</label><textarea id="rn" class="fld" rows="2" maxlength="600"></textarea><pre id="rp"></pre><div class="row"><a class="solid" id="rw" target="_blank" rel="noopener">WhatsApp ile gönder</a><button class="pill" id="rc">Metni kopyala</button><button class="pill" id="rd" hidden>Dosya indir</button></div><p class="mut" id="rm" role="status"></p></div></dialog>
+<script src="cevrimdisi.js"></script><script src="kur.js"></script><script src="ayi.js"></script><script src="data.js"></script><script src="yerel.js"></script><script src="stage.js"></script><script src="app.js"></script></body></html>
